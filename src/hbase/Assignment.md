@@ -36,8 +36,9 @@ Here are some additional tips:
     * Delete individual column values in a row:
 
         ```
-        WRITE EXAMPLE COMMAND HERE
+        delete 'wiki', 'page1', 'text:'
         ```
+        ![alt text](image.png)
 
     * Delete an entire row
 
