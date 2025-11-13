@@ -181,15 +181,15 @@ Read Day 3 - Wrap Up. Then answer the following.
 1. List the pros of HBase as described in our text.
 
     ```
-    * Strong integration with the Hadoop ecosystem for batch analytics.
-    * High write throughput and append-friendly storage optimized for time-series data.
-    * Built-in versioning of cells enables historical reads and data recovery.
+    - Hbase provide strong integration with the Hadoop ecosystem for batch analytics.
+    - Hbase give us the high write throughput and append friendly storage optimized for time series data.
+    - Hbase built-in versioning of cells feature enables historical reads and data recovery.
     ```
 
 2. List the cons of HBase as described in our text.
 
     ```
-    -It requires careful setup, configuration, and monitoring.
+    - It requires careful setup, configuration, and monitoring.
     - Sometimes it lacks SQL support and secondary indexes out of the box.
     - It required up-front design around access patterns to achieve good performance.
     ```
