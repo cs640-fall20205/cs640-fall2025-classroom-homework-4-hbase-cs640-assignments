@@ -164,8 +164,9 @@ scan 'family', {COLUMNS => ['location:street', 'location:city', 'location:state'
 
 **Query 6:** Get the names of family members who like a specific favorite food (e.g., pizza).
 ```
-ANSWER HERE
+scan 'family', {COLUMNS => ['personal:name', 'favorites:food1'], FILTER => "SingleColumnValueFilter('favorites','food1',=,'binary:chapli kebab')"}
 ```
+![alt text](image-7.png)
 
 **Query 7:** Create a vacation preference list with names.
 ```
