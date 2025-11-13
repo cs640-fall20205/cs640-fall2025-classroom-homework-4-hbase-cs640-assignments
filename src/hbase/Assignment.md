@@ -64,23 +64,80 @@ Specifically, you should have column families for the following:
 
 Place the Hbase code to create the families below:
 ```
+create 'family', {NAME => 'personal', VERSIONS => 1}, {NAME => 'favor ites', VERSIONS => 5}, {NAME => 'location', VERSIONS => 1}
 
 ```
 
 #### Step 2 - Load five rows of data.
 Make sure to have at least one row with more than one favorite food and at least one row with more than one favorite vacation location. Place the Hbase code below:
 ```
+put 'family', 'ahmed:ali',    'personal:name',        'Ali Ahmed'
+put 'family', 'ahmed:ali',    'personal:birthday',    '1991-03-14'
+put 'family', 'ahmed:ali',    'favorites:food1',      'biryani'
+put 'family', 'ahmed:ali',    'favorites:vacation1',  'Murree'
+put 'family', 'ahmed:ali',    'location:street',      '42 Canal View St'
+put 'family', 'ahmed:ali',    'location:city',        'Lahore'
+put 'family', 'ahmed:ali',    'location:state',       'Punjab'
+put 'family', 'ahmed:ali',    'location:zip',         '54000'
+put 'family', 'ahmed:ali',    'location:phone',       '042-3555-0199'
+
+put 'family', 'ahmed:sana',   'personal:name',        'Sana Ahmed'
+put 'family', 'ahmed:sana',   'personal:birthday',    '1993-07-22'
+put 'family', 'ahmed:sana',   'favorites:food1',      'karahi'
+put 'family', 'ahmed:sana',   'favorites:vacation1',  'Hunza Valley'
+put 'family', 'ahmed:sana',   'favorites:vacation2',  'Skardu'
+put 'family', 'ahmed:sana',   'location:street',      '42 Canal View St'
+put 'family', 'ahmed:sana',   'location:city',        'Lahore'
+put 'family', 'ahmed:sana',   'location:state',       'Punjab'
+put 'family', 'ahmed:sana',   'location:zip',         '54000'
+put 'family', 'ahmed:sana',   'location:phone',       '042-3555-0110'
+
+put 'family', 'ahmed:ayesha', 'personal:name',        'Ayesha Ahmed'
+put 'family', 'ahmed:ayesha', 'personal:birthday',    '2015-09-10'
+put 'family', 'ahmed:ayesha', 'favorites:food1',      'chicken nuggets'
+put 'family', 'ahmed:ayesha', 'favorites:food2',      'mangoes'
+put 'family', 'ahmed:ayesha', 'favorites:vacation1',  'Islamabad Zoo'
+put 'family', 'ahmed:ayesha', 'location:street',      '42 Canal View St'
+put 'family', 'ahmed:ayesha', 'location:city',        'Lahore'
+put 'family', 'ahmed:ayesha', 'location:state',       'Punjab'
+put 'family', 'ahmed:ayesha', 'location:zip',         '54000'
+put 'family', 'ahmed:ayesha', 'location:phone',       '042-3555-0111'
+
+put 'family', 'ahmed:kamran', 'personal:name',        'Kamran Ahmed'
+put 'family', 'ahmed:kamran', 'personal:birthday',    '1963-01-20'
+put 'family', 'ahmed:kamran', 'favorites:food1',      'haleem'
+put 'family', 'ahmed:kamran', 'favorites:food2',      'nihari'
+put 'family', 'ahmed:kamran', 'favorites:vacation1',  'Swat Valley'
+put 'family', 'ahmed:kamran', 'favorites:vacation2',  'Kumrat'
+put 'family', 'ahmed:kamran', 'location:street',      '18 Clifton Block 5'
+put 'family', 'ahmed:kamran', 'location:city',        'Karachi'
+put 'family', 'ahmed:kamran', 'location:state',       'Sindh'
+put 'family', 'ahmed:kamran', 'location:zip',         '75500'
+put 'family', 'ahmed:kamran', 'location:phone',       '021-3589-0144'
+
+put 'family', 'ahmed:nadia',  'personal:name',        'Nadia Ahmed'
+put 'family', 'ahmed:nadia',  'personal:birthday',    '1965-10-15'
+put 'family', 'ahmed:nadia',  'favorites:food1',      'chapli kebab'
+put 'family', 'ahmed:nadia',  'favorites:vacation1',  'Kaghan Valley'
+put 'family', 'ahmed:nadia',  'favorites:vacation2',  'Hunza'
+put 'family', 'ahmed:nadia',  'location:street',      '18 Clifton Block 5'
+put 'family', 'ahmed:nadia',  'location:city',        'Karachi'
+put 'family', 'ahmed:nadia',  'location:state',       'Sindh'
+put 'family', 'ahmed:nadia',  'location:zip',         '75500'
+put 'family', 'ahmed:nadia',  'location:phone',       '021-3589-0145'
+
 
 ```
-
+![alt text](image-1.png)
 #### Step 3 – Create HBase queries for the items below.
 
 Place the Hbase code **and the results** after each query.
 
 **Query 1:** Get complete information for a specific family member.
 ```
-ANSWER HERE
+get 'family', 'ahmed:nadia'
 ```
+![alt text](image-2.png)
 
 **Query 2:** View only personal information for all family members.
 ```
