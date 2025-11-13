@@ -151,8 +151,10 @@ get 'family', 'ahmed:kamran', {COLUMNS => ['personal:name', 'favorites','locatio
 ![alt text](image-4.png)
 **Query 4:** Get a range of at least two family members.
 ```
-ANSWER HERE
+scan 'family', {STARTROW => 'ahmed:ali', STOPROW => 'ahmed:kamran'}
 ```
+
+![alt text](image-5.png)
 
 **Query 5:** Get the addresses for all family members.
 ```
