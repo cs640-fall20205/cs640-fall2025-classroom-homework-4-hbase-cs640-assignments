@@ -189,7 +189,9 @@ Read Day 3 - Wrap Up. Then answer the following.
 2. List the cons of HBase as described in our text.
 
     ```
-    ANSWER HERE
+    -It requires careful setup, configuration, and monitoring.
+    - Sometimes it lacks SQL support and secondary indexes out of the box.
+    - It required up-front design around access patterns to achieve good performance.
     ```
 
 
