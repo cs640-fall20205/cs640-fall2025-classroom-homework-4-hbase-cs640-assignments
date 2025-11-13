@@ -172,6 +172,7 @@ scan 'family', {COLUMNS => ['personal:name', 'favorites:food1'], FILTER => "Sing
 ```
 scan 'family', {COLUMNS => ['personal:name', 'favorites:vacation1', 'favorites:vacation2']}
 ```
+![alt text](image-8.png)
 
 ### Part 4 - 7in7 - Day 3 - Wrap Up
 
