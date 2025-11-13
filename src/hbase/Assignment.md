@@ -43,7 +43,7 @@ Here are some additional tips:
     * Delete an entire row
 
         ```
-        WRITE EXAMPLE COMMAND HERE
+       deleteall 'wiki', 'Home'
         ```
 
 
