@@ -146,7 +146,7 @@ scan 'family', {COLUMNS => 'personal'}
 ![alt text](image-3.png)
 **Query 3:** Get the name, favorite foods, and vacation locations for one family member.
 ```
-ANSWER HERE
+get 'family', 'ahmed:kamran', {COLUMNS => ['personal:name', 'favorites','location']}
 ```
 ![alt text](image-4.png)
 **Query 4:** Get a range of at least two family members.
