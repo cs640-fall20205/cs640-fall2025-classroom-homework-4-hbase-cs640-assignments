@@ -158,7 +158,7 @@ scan 'family', {STARTROW => 'ahmed:ali', STOPROW => 'ahmed:kamran'}
 
 **Query 5:** Get the addresses for all family members.
 ```
-ANSWER HERE
+scan 'family', {COLUMNS => ['location:street', 'location:city', 'location:state', 'location:zip']}
 ```
 ![alt text](image-6.png)
 
