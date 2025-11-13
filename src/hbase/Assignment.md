@@ -50,7 +50,7 @@ Here are some additional tips:
 2. Bookmark the HBase API documentation for the version of HBase you’re using.
 
     ```
-    WRITE URL HERE
+    https://hbase.apache.org/book.html#shell
     ```
 
 ### Part 3 - Create a family database
