@@ -160,6 +160,7 @@ scan 'family', {STARTROW => 'ahmed:ali', STOPROW => 'ahmed:kamran'}
 ```
 ANSWER HERE
 ```
+![alt text](image-6.png)
 
 **Query 6:** Get the names of family members who like a specific favorite food (e.g., pizza).
 ```
