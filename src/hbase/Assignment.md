@@ -141,7 +141,7 @@ get 'family', 'ahmed:nadia'
 
 **Query 2:** View only personal information for all family members.
 ```
-
+scan 'family', {COLUMNS => 'personal'}
 ```
 ![alt text](image-3.png)
 **Query 3:** Get the name, favorite foods, and vacation locations for one family member.
