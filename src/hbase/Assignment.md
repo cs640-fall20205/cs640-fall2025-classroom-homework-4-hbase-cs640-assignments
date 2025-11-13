@@ -170,7 +170,7 @@ scan 'family', {COLUMNS => ['personal:name', 'favorites:food1'], FILTER => "Sing
 
 **Query 7:** Create a vacation preference list with names.
 ```
-ANSWER HERE
+scan 'family', {COLUMNS => ['personal:name', 'favorites:vacation1', 'favorites:vacation2']}
 ```
 
 ### Part 4 - 7in7 - Day 3 - Wrap Up
