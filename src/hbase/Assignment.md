@@ -148,7 +148,7 @@ scan 'family', {COLUMNS => 'personal'}
 ```
 ANSWER HERE
 ```
-
+![alt text](image-4.png)
 **Query 4:** Get a range of at least two family members.
 ```
 ANSWER HERE
