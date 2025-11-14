@@ -36,20 +36,21 @@ Here are some additional tips:
     * Delete individual column values in a row:
 
         ```
-        WRITE EXAMPLE COMMAND HERE
+        delete 'wiki', 'page1', 'text:'
         ```
+        ![alt text](image.png)
 
     * Delete an entire row
 
         ```
-        WRITE EXAMPLE COMMAND HERE
+       deleteall 'wiki', 'Home'
         ```
 
 
 2. Bookmark the HBase API documentation for the version of HBase you’re using.
 
     ```
-    WRITE URL HERE
+    https://hbase.apache.org/book.html#shell
     ```
 
 ### Part 3 - Create a family database
@@ -63,53 +64,115 @@ Specifically, you should have column families for the following:
 
 Place the Hbase code to create the families below:
 ```
+create 'family', {NAME => 'personal', VERSIONS => 1}, {NAME => 'favor ites', VERSIONS => 5}, {NAME => 'location', VERSIONS => 1}
 
 ```
 
 #### Step 2 - Load five rows of data.
 Make sure to have at least one row with more than one favorite food and at least one row with more than one favorite vacation location. Place the Hbase code below:
 ```
+put 'family', 'ahmed:ali',    'personal:name',        'Ali Ahmed'
+put 'family', 'ahmed:ali',    'personal:birthday',    '1991-03-14'
+put 'family', 'ahmed:ali',    'favorites:food1',      'biryani'
+put 'family', 'ahmed:ali',    'favorites:vacation1',  'Murree'
+put 'family', 'ahmed:ali',    'location:street',      '42 Canal View St'
+put 'family', 'ahmed:ali',    'location:city',        'Lahore'
+put 'family', 'ahmed:ali',    'location:state',       'Punjab'
+put 'family', 'ahmed:ali',    'location:zip',         '54000'
+put 'family', 'ahmed:ali',    'location:phone',       '042-3555-0199'
+
+put 'family', 'ahmed:sana',   'personal:name',        'Sana Ahmed'
+put 'family', 'ahmed:sana',   'personal:birthday',    '1993-07-22'
+put 'family', 'ahmed:sana',   'favorites:food1',      'karahi'
+put 'family', 'ahmed:sana',   'favorites:vacation1',  'Hunza Valley'
+put 'family', 'ahmed:sana',   'favorites:vacation2',  'Skardu'
+put 'family', 'ahmed:sana',   'location:street',      '42 Canal View St'
+put 'family', 'ahmed:sana',   'location:city',        'Lahore'
+put 'family', 'ahmed:sana',   'location:state',       'Punjab'
+put 'family', 'ahmed:sana',   'location:zip',         '54000'
+put 'family', 'ahmed:sana',   'location:phone',       '042-3555-0110'
+
+put 'family', 'ahmed:ayesha', 'personal:name',        'Ayesha Ahmed'
+put 'family', 'ahmed:ayesha', 'personal:birthday',    '2015-09-10'
+put 'family', 'ahmed:ayesha', 'favorites:food1',      'chicken nuggets'
+put 'family', 'ahmed:ayesha', 'favorites:food2',      'mangoes'
+put 'family', 'ahmed:ayesha', 'favorites:vacation1',  'Islamabad Zoo'
+put 'family', 'ahmed:ayesha', 'location:street',      '42 Canal View St'
+put 'family', 'ahmed:ayesha', 'location:city',        'Lahore'
+put 'family', 'ahmed:ayesha', 'location:state',       'Punjab'
+put 'family', 'ahmed:ayesha', 'location:zip',         '54000'
+put 'family', 'ahmed:ayesha', 'location:phone',       '042-3555-0111'
+
+put 'family', 'ahmed:kamran', 'personal:name',        'Kamran Ahmed'
+put 'family', 'ahmed:kamran', 'personal:birthday',    '1963-01-20'
+put 'family', 'ahmed:kamran', 'favorites:food1',      'haleem'
+put 'family', 'ahmed:kamran', 'favorites:food2',      'nihari'
+put 'family', 'ahmed:kamran', 'favorites:vacation1',  'Swat Valley'
+put 'family', 'ahmed:kamran', 'favorites:vacation2',  'Kumrat'
+put 'family', 'ahmed:kamran', 'location:street',      '18 Clifton Block 5'
+put 'family', 'ahmed:kamran', 'location:city',        'Karachi'
+put 'family', 'ahmed:kamran', 'location:state',       'Sindh'
+put 'family', 'ahmed:kamran', 'location:zip',         '75500'
+put 'family', 'ahmed:kamran', 'location:phone',       '021-3589-0144'
+
+put 'family', 'ahmed:nadia',  'personal:name',        'Nadia Ahmed'
+put 'family', 'ahmed:nadia',  'personal:birthday',    '1965-10-15'
+put 'family', 'ahmed:nadia',  'favorites:food1',      'chapli kebab'
+put 'family', 'ahmed:nadia',  'favorites:vacation1',  'Kaghan Valley'
+put 'family', 'ahmed:nadia',  'favorites:vacation2',  'Hunza'
+put 'family', 'ahmed:nadia',  'location:street',      '18 Clifton Block 5'
+put 'family', 'ahmed:nadia',  'location:city',        'Karachi'
+put 'family', 'ahmed:nadia',  'location:state',       'Sindh'
+put 'family', 'ahmed:nadia',  'location:zip',         '75500'
+put 'family', 'ahmed:nadia',  'location:phone',       '021-3589-0145'
+
 
 ```
-
+![alt text](image-1.png)
 #### Step 3 – Create HBase queries for the items below.
 
 Place the Hbase code **and the results** after each query.
 
 **Query 1:** Get complete information for a specific family member.
 ```
-ANSWER HERE
+get 'family', 'ahmed:nadia'
 ```
+![alt text](image-2.png)
 
 **Query 2:** View only personal information for all family members.
 ```
-ANSWER HERE
+scan 'family', {COLUMNS => 'personal'}
 ```
-
+![alt text](image-3.png)
 **Query 3:** Get the name, favorite foods, and vacation locations for one family member.
 ```
-ANSWER HERE
+get 'family', 'ahmed:kamran', {COLUMNS => ['personal:name', 'favorites','location']}
 ```
-
+![alt text](image-4.png)
 **Query 4:** Get a range of at least two family members.
 ```
-ANSWER HERE
+scan 'family', {STARTROW => 'ahmed:ali', STOPROW => 'ahmed:kamran'}
 ```
+
+![alt text](image-5.png)
 
 **Query 5:** Get the addresses for all family members.
 ```
-ANSWER HERE
+scan 'family', {COLUMNS => ['location:street', 'location:city', 'location:state', 'location:zip']}
 ```
+![alt text](image-6.png)
 
 **Query 6:** Get the names of family members who like a specific favorite food (e.g., pizza).
 ```
-ANSWER HERE
+scan 'family', {COLUMNS => ['personal:name', 'favorites:food1'], FILTER => "SingleColumnValueFilter('favorites','food1',=,'binary:chapli kebab')"}
 ```
+![alt text](image-7.png)
 
 **Query 7:** Create a vacation preference list with names.
 ```
-ANSWER HERE
+scan 'family', {COLUMNS => ['personal:name', 'favorites:vacation1', 'favorites:vacation2']}
 ```
+![alt text](image-8.png)
 
 ### Part 4 - 7in7 - Day 3 - Wrap Up
 
@@ -118,13 +181,17 @@ Read Day 3 - Wrap Up. Then answer the following.
 1. List the pros of HBase as described in our text.
 
     ```
-    ANSWER HERE
+    - Hbase provide strong integration with the Hadoop ecosystem for batch analytics.
+    - Hbase give us the high write throughput and append friendly storage optimized for time series data.
+    - Hbase built-in versioning of cells feature enables historical reads and data recovery.
     ```
 
 2. List the cons of HBase as described in our text.
 
     ```
-    ANSWER HERE
+    - It requires careful setup, configuration, and monitoring.
+    - Sometimes it lacks SQL support and secondary indexes out of the box.
+    - It required up-front design around access patterns to achieve good performance.
     ```
 
 
